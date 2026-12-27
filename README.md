@@ -10,7 +10,7 @@ Fourteen dragon species hunt, defend territory and compete across three dimensio
 ## Installation
 
 1. Launch the matching NeoForge profile once, then close Minecraft.
-2. [Download a build](#automated-builds) or [build from source](#build-from-source) to get `Draconic-Dominion-26.4.1-NeoForge-1.33.0.jar`.
+2. Download the NeoForge `.jar` from the [latest release](https://github.com/gwinans/DraconicDominion/releases/latest) or [build from source](#build-from-source).
 3. Put the JAR in the profile’s `mods/` folder. Disable any older Draconic Dominion or Stormveil JARs.
 4. Launch the profile and check the **Mods** screen for Draconic Dominion.
 
@@ -70,7 +70,9 @@ Enable cheats. Summon a Stormveil and try a lightning infusion.
 
 ## Automated builds
 
-Merging a pull request into `main` builds the merge commit on GitHub Actions. Open [**Build Draconic Dominion**](https://github.com/gwinans/DraconicDominion/actions/workflows/build.yml), select the run and download `Draconic-Dominion-PR-<number>` under **Artifacts**. Extract the JAR from the ZIP. Artifacts are available for 30 days. Closing a PR without merging or pushing directly to `main` skips the build.
+Every pull request merged into `main` triggers [Build Draconic Dominion](https://github.com/gwinans/DraconicDominion/actions/workflows/build.yml). After the tests pass, the workflow publishes the tested JAR under [Releases](https://github.com/gwinans/DraconicDominion/releases) and verifies its checksum. Tags include the mod version and workflow run number, for example `v1.33.0-build.3`. Reruns reuse the same tag. Direct pushes and unmerged PRs do not publish releases.
+
+The Actions run also retains a zipped copy of the JAR for 30 days.
 
 CI runs on Ubuntu 24.04, checks downloads against [the dependency lockfile](ci/libraries.lock) and runs the same `python build.py` verification as a local build. To refresh the lockfile after a game or loader upgrade, update the version constants, point `MC_INSTALL` at a working installation and run `python ci/dependencies.py --lock`.
 
