@@ -46,6 +46,11 @@ with zipfile.ZipFile(mod) as package:
     metadata = package.read("META-INF/neoforge.mods.toml").decode("utf8")
     if f'version="{version}"' not in metadata.splitlines():
         raise ValueError("Mod metadata does not match VERSION")
+    for field in ("iconFile", "bannerFile"):
+        if f'{field}="logo.png"' not in metadata.splitlines():
+            raise ValueError(f"Missing NeoForge {field}")
+    if package.read("logo.png") != Path("logo.png").read_bytes():
+        raise ValueError("Packaged logo differs from the README logo")
     if package.testzip() or len(package.namelist()) != len(set(package.namelist())):
         raise ValueError("Damaged archive or duplicate entries")
     for name in package.namelist():

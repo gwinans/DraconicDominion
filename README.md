@@ -1,4 +1,8 @@
-# Draconic Dominion
+<p align="center">
+  <img src="logo.png" width="160" height="160" alt="Golden crowned dragon with a turquoise eye on a deep purple background">
+</p>
+
+<h1 align="center">Draconic Dominion</h1>
 
 **1.0.0** · Minecraft Java **26.4.1** · NeoForge **26.4.1.7-beta**
 

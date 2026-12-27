@@ -196,6 +196,7 @@ from forest import greenModel,vineModel,buf as leafTexture
 version=Path('VERSION').read_text(encoding='ascii').strip()
 mod=out/f'Draconic-Dominion-26.4.1-NeoForge-{version}.jar'
 with zipfile.ZipFile(mod,'w',zipfile.ZIP_DEFLATED) as z:
+ z.write('logo.png')
  z.writestr('META-INF/MANIFEST.MF','Manifest-Version: 1.0\r\n\r\n')
  z.writestr('META-INF/neoforge.mods.toml',f'''modLoader="javafml"
 loaderVersion="[4,)"
@@ -204,6 +205,9 @@ license="All Rights Reserved"
 modId="draconic_dominion"
 version="{version}"
 displayName="Draconic Dominion"
+iconFile="logo.png"
+bannerFile="logo.png"
+iconBlur=true
 description="Fourteen dragon species hunt, defend territory and clash across the Overworld, Nether and End. Hatch and ride your own dragon, discover rare variants and infuse weapons and armor with dragon blood."
 [[dependencies.draconic_dominion]]
 modId="neoforge"
@@ -515,5 +519,6 @@ import blood_assets;blood_assets.add(mod)
 assert zipfile.ZipFile(mod).testzip()==None
 with zipfile.ZipFile(out/f'Draconic-Dominion-26.4.1-{version}-source.zip','w',zipfile.ZIP_DEFLATED) as z:
  z.write('VERSION')
+ z.write('logo.png')
  for f in list(Path('work/dominion').glob('*.java'))+[Path('work/dominion/forest.py'),Path('work/dominion/gemmesh.py'),Path('work/dominion/Glimmerstone.bbmodel'),Path('work/dominion/wyrmmesh.py'),Path('work/dominion/Nullwyrm.bbmodel'),Path('work/dominion/doommesh.py'),Path('work/dominion/Doomscale.bbmodel'),Path('work/dominion/dreadmesh.py'),Path('work/dominion/Dreadwing.bbmodel'),Path('work/dominion/bogmesh.py'),Path('work/dominion/Bogmaw.bbmodel'),Path('work/dominion/jungle.py'),Path('work/dominion/Venomquill.bbmodel'),Path('work/dominion/ocean.py'),Path('work/dominion/Tidebreaker.bbmodel'),Path('work/dominion/frozen.py'),Path('work/dominion/Rimefang.bbmodel'),Path('work/dominion/sky.py'),Path('work/dominion/Galewing.bbmodel'),Path('work/dominion/granite.py'),Path('work/dominion/Stonehorn-Wide.bbmodel'),Path('work/dominion/magma.py'),Path('work/dominion/Cindermaw.bbmodel'),Path('work/dominion/grave_mesh.py'),Path('work/dominion/Gravecrest-V2.bbmodel'),Path('work/dominion/weapon_assets.py'),Path('work/dominion/blood_assets.py'),Path('work/dominion/build.py')]:z.write(f)
  z.writestr('README.txt',f'Draconic Dominion {version}. Compile the Java files except Test.java, BiomeTest.java and Routes.java in work/dominion against NeoForge 26.4.1.7-beta for Minecraft 26.4.1 using JDK 25 with -proc:none -d work/dominion/classes. Create outputs/ and run python work/dominion/build.py with Pillow and numpy. Tests require the assembled JAR and Minecraft dependencies on the classpath.')
