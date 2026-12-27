@@ -1,4 +1,4 @@
-"""Prepare the local library layout expected by build.py on Windows x64."""
+"""Prepare the local library layout expected by build.py on Linux x64."""
 import hashlib
 import json
 import os
@@ -23,9 +23,16 @@ def manifest(version):
 
 
 def make_lock(root):
-    """Record only artifacts from an installed, working client. Keep classpath order."""
+    """Use the installed manifests, fetching missing Linux libraries on other hosts."""
     def entry(group, path, url, sha1=None):
-        data = (root / path).read_bytes()
+        local = root / path
+        if local.is_file():
+            data = local.read_bytes()
+        elif sha1 and url.startswith("https://libraries.minecraft.net/"):
+            with urlopen(url, timeout=60) as response:
+                data = response.read()
+        else:
+            raise FileNotFoundError(local)
         if sha1 and hashlib.sha1(data).hexdigest() != sha1:
             raise ValueError(f"Launcher checksum mismatch for {path}")
         return f"{hashlib.sha256(data).hexdigest()} {group} {path} {url}"
@@ -39,7 +46,12 @@ def make_lock(root):
         for library in meta["libraries"]:
             artifact = library["downloads"]["artifact"]
             path = "libraries/" + artifact["path"]
-            if library.get("rules") and not (root / path).exists():
+            rules = library.get("rules") or []
+            allowed = not rules
+            for rule in rules:
+                if rule.get("os", {}).get("name", "linux") == "linux":
+                    allowed = rule["action"] == "allow"
+            if not allowed or path.endswith("-linux-aarch_64.jar"):
                 continue
             lines.append(entry(version, path, artifact["url"], artifact["sha1"]))
     LOCK.write_text("\n".join(lines) + "\n", encoding="utf8")
@@ -67,7 +79,7 @@ def fetch(task):
 def prepare(root):
     rows = [line.split() for line in LOCK.read_text(encoding="utf8").splitlines()]
     unique = {row[2]: row for row in rows}
-    # Resolve paths before workers can create shared directories on Windows.
+    # Resolve paths before workers can create shared directories during setup.
     root.mkdir(parents=True, exist_ok=True)
     root = root.resolve(strict=True)
     tasks = []

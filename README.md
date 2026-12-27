@@ -72,7 +72,7 @@ Enable cheats. Summon a Stormveil and try a lightning infusion.
 
 Merging a pull request into `main` builds the merge commit on GitHub Actions. Open [**Build Draconic Dominion**](https://github.com/gwinans/DraconicDominion/actions/workflows/build.yml), select the run and download `Draconic-Dominion-PR-<number>` under **Artifacts**. Extract the JAR from the ZIP. Artifacts are available for 30 days. Closing a PR without merging or pushing directly to `main` skips the build.
 
-CI checks downloads against [the dependency lockfile](ci/libraries.lock) and runs the same `python build.py` verification as a local build. To refresh the lockfile after a game or loader upgrade, update the version constants, point `MC_INSTALL` at a working Windows installation and run `python ci/dependencies.py --lock`.
+CI runs on Ubuntu 24.04, checks downloads against [the dependency lockfile](ci/libraries.lock) and runs the same `python build.py` verification as a local build. To refresh the lockfile after a game or loader upgrade, update the version constants, point `MC_INSTALL` at a working installation and run `python ci/dependencies.py --lock`.
 
 ## Build from source
 
