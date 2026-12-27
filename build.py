@@ -40,8 +40,12 @@ compile_cp = os.environ.get("DD_COMPILE_CP", os.pathsep.join(map(str, jars)))
 flags = ["-proc:none", "-encoding", "UTF-8", "-cp"]
 run("javac", [*flags, compile_cp, "-d", src / "classes", *production])
 subprocess.run([sys.executable, src / "build.py"], check=True)
-mod = out / "Draconic-Dominion-26.4.1-NeoForge-1.33.0.jar"
+version = Path("VERSION").read_text(encoding="ascii").strip()
+mod = out / f"Draconic-Dominion-26.4.1-NeoForge-{version}.jar"
 with zipfile.ZipFile(mod) as package:
+    metadata = package.read("META-INF/neoforge.mods.toml").decode("utf8")
+    if f'version="{version}"' not in metadata.splitlines():
+        raise ValueError("Mod metadata does not match VERSION")
     if package.testzip() or len(package.namelist()) != len(set(package.namelist())):
         raise ValueError("Damaged archive or duplicate entries")
     for name in package.namelist():

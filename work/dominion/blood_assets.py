@@ -57,7 +57,7 @@ def add(mod):
     base=json.loads(vanilla.read('assets/minecraft/equipment/'+mat+'.json'))
     base['layers']={k:v+[{'texture':'draconic_dominion:'+b}] for k,v in base['layers'].items() if k.startswith('humanoid')}
     asset('equipment/'+b+'/'+mat,base)
-  board.resize((1120,80),0).save('outputs/Blood-vials-1.32.png')
+  board.resize((1120,80),0).save(f"outputs/Blood-vials-{mod.stem.split('-NeoForge-')[-1]}.png")
   a='draconic_infusion_altar';mid='draconic_dominion:block/'+a;names['block.draconic_dominion.'+a]='Draconic Infusion Altar'
   textures={'particle':'draconic_dominion:block/basalt'}
   for n,colors in [('basalt','181629 282438 302b43 443a56'),('bronze','733a31 9e5639 d78751 f4bd76'),('crystal','653d9c 925bde c78aff f4cfff'),('channel','207b82 3ad4c1 8fffe5 cbfff9')]:

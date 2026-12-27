@@ -1,4 +1,4 @@
-# Draconic Dominion 1.32.1 · Weapon infusions
+# Draconic Dominion 1.0.0 · Weapon infusions
 
 Use the Draconic Infusion Altar with one vanilla sword, axe, spear, mace, trident, bow or crossbow. All seven sword, axe and spear materials work. Hover over a vial to see its weapon ability.
 

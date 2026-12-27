@@ -1,6 +1,6 @@
 # Changelog
 
-## Initial release (unreleased)
+## 1.0.0 · Initial release
 
 Draconic Dominion brings 14 dragon species to the Overworld, Nether and End.
 

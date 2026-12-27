@@ -1,10 +1,10 @@
 # Dragon blood & the Draconic Infusion Altar
 
-Draconic Dominion 1.30.0 • Minecraft 26.4.1 • NeoForge 26.4.1.7-beta
+Draconic Dominion 1.0.0 • Minecraft 26.4.1 • NeoForge 26.4.1.7-beta
 
 ## Getting blood
 
-Wild dragons drop filled vials on death. Babies, tamed dragons and Glimmerstones drop none. Each Looting level on the killer’s main-hand weapon adds a 15% chance for one extra vial. Blood stacks to 16 by species.
+Wild dragons drop filled vials on death. Babies, tamed dragons and Glimmerstones drop none. [Gravecrest](Gravecrest.md) always drops five vials of Necrotic Marrow, regardless of Looting. For other eligible dragons, each Looting level on the killer’s main-hand weapon adds a 15% chance for one extra vial. Blood stacks to 16 by species.
 
 | Small | Medium | Large | Huge | Ancient |
 |---|---|---|---|---|
@@ -43,6 +43,7 @@ Mix pieces for their individual bonuses. Wear four pieces of one blood type to a
 | Doomscale | 10% explosion resistance | Hellfire gives melee hits a 25% chance to inflict 4 seconds of soul fire. |
 | Nullwyrm | 10% magic resistance | Void Shift moves you up to 8 blocks along your line of sight. Sneak and press jump. Cooldown 8 seconds. Aim at safe ground. |
 | Glimmerstone | +5% maximum health | Prismatic Harmony prevents roughly three quarters of wild dragons from choosing you as a new target. The result is stable per player and dragon. |
+| Gravecrest | 5% less damage from undead | Death’s Defiance leaves you at two hearts after a lethal hit. Cooldown 10 minutes. |
 
 ## Creative testing
 
@@ -53,4 +54,3 @@ Find the vials in Ingredients and the altar in Functional Blocks. You can also u
 /give @s draconic_dominion:stormveil_blood 5
 /give @s draconic_dominion:glimmerstone_blood 5
 ```
-

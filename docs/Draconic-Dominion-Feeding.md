@@ -1,4 +1,4 @@
-# Draconic Dominion 1.26.0 feeding guide
+# Draconic Dominion 1.0.0 feeding guide
 
 Wild dragons become hungry below 50% satiation. In their home dimension, they have a one-in-four chance per hunger cycle to seek a particular food. An empty-hand interaction with a wild dragon shows its current preference. At exactly 10% it stays selective. Below 10% it accepts its usual diet. Finding a favorite during an ordinary hunt also grants the bonus.
 
@@ -17,8 +17,9 @@ Wild dragons become hungry below 50% satiation. In their home dimension, they ha
 | Doomscale | Hoglin | Raw porkchop |
 | Nullwyrm | Chorus fruit from a mature chorus flower | Chorus fruit |
 | Glimmerstone | Amethyst cluster | Amethyst shard or cluster |
+| Gravecrest | Skeleton | Bone |
 
-Right-click your own tamed dragon with the listed item. Milk and ominous bottles return their containers in Survival. Wild Briarwood, Stonehorn and Glimmerstone also accept hand feeding. Glimmerstone remains untamable.
+Right-click your own tamed dragon with the listed item. Milk and ominous bottles return their containers in Survival. Wild Briarwood, Stonehorn, Glimmerstone and Gravecrest also accept hand feeding. Glimmerstone and Gravecrest cannot be tamed.
 
 ## Meal effects
 

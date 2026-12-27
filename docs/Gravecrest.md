@@ -1,4 +1,4 @@
-# Gravecrest V2 • Draconic Dominion 1.31.0
+# Gravecrest • Draconic Dominion 1.0.0
 
 Gravecrest is an Ancient-only Overworld dragon. Its 192 health and 24 base melee damage include the wild bonus and Ancient attack scaling. It cannot bond with a player, hatch from an egg or be ridden. The Ancient Creative spawn egg and /summon draconic_dominion:gravecrest both create a wild Ancient.
 
@@ -30,4 +30,3 @@ Creative testing commands
 /give @s draconic_dominion:necrotic_marrow 5
 /give @s draconic_dominion:draconic_infusion_altar
 ```
-

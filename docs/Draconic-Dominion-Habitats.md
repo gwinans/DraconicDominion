@@ -1,10 +1,10 @@
 # Draconic Dominion habitat guide
 
-Minecraft Java 26.4.1 · NeoForge 26.4.1.7-beta · Draconic Dominion 1.21.0
+Minecraft Java 26.4.1 · NeoForge 26.4.1.7-beta · Draconic Dominion 1.0.0
 
 ## Active natural habitats
 
-Each region has a seeded candidate chunk. The side length is a frequency limit, not a guaranteed distance between dragons. Doomscale spawns in the Nether, Nullwyrm in the End and the other eleven dragons in the Overworld. Each dimension tracks its regions separately. Commands and spawn eggs remain available for testing.
+Each region has a seeded candidate chunk. The side length is a frequency limit, not a guaranteed distance between dragons. Doomscale spawns in the Nether, Nullwyrm in the End and the other twelve dragons in the Overworld. Each dimension tracks its regions separately. Commands and spawn eggs remain available for testing.
 
 | Dragon | Region side | Primary biomes | Secondary biomes | Required conditions |
 |---|---:|---|---|---|
@@ -21,6 +21,7 @@ Each region has a seeded candidate chunk. The side length is a frequency limit, 
 | Doomscale | 384 blocks | Nether Wastes, Basalt Deltas, Soul Sand Valley, Crimson Forest, Warped Forest | None | Natural Nether terrain, dry cavern below the roof with enough room to fly |
 | Nullwyrm | 384 blocks | End Highlands, End Midlands | End Barrens, Small End Islands | At least 1,024 blocks from the center, clear sky and a stable End stone platform |
 | Glimmerstone | 1,024 blocks | Meadow, Cherry Grove, Flower Forest, Stony Peaks, Windswept Hills, Windswept Gravelly Hills, Plains, Sunflower Plains, Forest, Birch Forest, Grove | None | Natural ground with open sky |
+| [Gravecrest](Gravecrest.md) | 1,024 blocks | Desert, Badlands, Eroded Badlands | Wooded Badlands | Night, open sky, natural solid ground and room for an Ancient. Nearby bone blocks waive the rarity roll. |
 
 ## How to read a sighting
 

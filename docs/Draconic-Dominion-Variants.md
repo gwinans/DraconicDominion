@@ -1,4 +1,4 @@
-# Draconic Dominion 1.27.0 | Rare dragons and environmental effects
+# Draconic Dominion 1.0.0 | Rare dragons and environmental effects
 
 New dragons, including hatchlings, have a 3.5% combined chance of one cosmetic variation. Each of the seven traits has a 0.5% chance. The same appearance stays through growth, taming and save reloads. Existing dragons without variant data keep their normal look. There is no breeding or trait inheritance in this release.
 

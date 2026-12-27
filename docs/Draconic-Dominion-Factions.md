@@ -1,16 +1,19 @@
-# Draconic Dominion 1.22.0 | Elemental factions
+# Draconic Dominion 1.0.0 | Elemental factions
 
-For Minecraft 26.4.1 with NeoForge 26.4.1.7-beta. Existing dragons use their species to determine faction. There is no player reputation or saved faction score.
+For Minecraft 26.4.1 with NeoForge 26.4.1.7-beta. Each dragon’s species determines its faction. There is no player reputation or saved faction score.
 
-| Faction | Dragons | Infernal | Tempest | Tidal | Verdant | Blight | Abyssal | Prismatic |
-|---|---|---|---|---|---|---|---|---|
-| Infernal | Cindermaw, Doomscale | Allied | Rival | Hostile | Hostile | Neutral | Friendly | Neutral |
-| Tempest | Stormveil, Galewing | Rival | Allied | Friendly | Friendly | Neutral | Rival | Neutral |
-| Tidal | Rimefang, Tidebreaker | Hostile | Friendly | Allied | Friendly | Hostile | Neutral | Neutral |
-| Verdant | Briarwood, Stonehorn | Hostile | Friendly | Friendly | Allied | Hostile | Hostile | Friendly |
-| Blight | Venomquill, Bogmaw | Neutral | Neutral | Hostile | Hostile | Allied | Friendly | Neutral |
-| Abyssal | Dreadwing, Nullwyrm | Friendly | Rival | Neutral | Hostile | Friendly | Allied | Neutral |
-| Prismatic | Glimmerstone | Neutral | Neutral | Neutral | Friendly | Neutral | Neutral | Allied |
+| Faction | Dragons | Infernal | Tempest | Tidal | Verdant | Blight | Abyssal | Prismatic | Death |
+|---|---|---|---|---|---|---|---|---|---|
+| Infernal | Cindermaw, Doomscale | Allied | Rival | Hostile | Hostile | Neutral | Friendly | Neutral | Rival |
+| Tempest | Stormveil, Galewing | Rival | Allied | Friendly | Friendly | Neutral | Rival | Neutral | Neutral |
+| Tidal | Rimefang, Tidebreaker | Hostile | Friendly | Allied | Friendly | Hostile | Neutral | Neutral | Neutral |
+| Verdant | Briarwood, Stonehorn | Hostile | Friendly | Friendly | Allied | Hostile | Hostile | Friendly | Hostile |
+| Blight | Venomquill, Bogmaw | Neutral | Neutral | Hostile | Hostile | Allied | Friendly | Neutral | Neutral |
+| Abyssal | Dreadwing, Nullwyrm | Friendly | Rival | Neutral | Hostile | Friendly | Allied | Neutral | Friendly |
+| Prismatic | Glimmerstone | Neutral | Neutral | Neutral | Friendly | Neutral | Neutral | Allied | Neutral |
+| Death | Gravecrest | Rival | Neutral | Neutral | Hostile | Neutral | Friendly | Neutral | Allied |
+
+Gravecrest and Dreadwing are allies even though their factions normally have a Friendly relationship.
 
 ## Encounters
 

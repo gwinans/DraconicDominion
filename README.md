@@ -1,13 +1,13 @@
 # Draconic Dominion
 
-**1.33.0** · Minecraft Java **26.4.1** · NeoForge **26.4.1.7-beta**
+**1.0.0** · Minecraft Java **26.4.1** · NeoForge **26.4.1.7-beta**
 
 Fourteen dragon species hunt, defend territory and compete across three dimensions. Track a wild dragon through its habitat, hatch an egg to raise a flying companion, or infuse your equipment with the abilities of different species.
 
 ## Installation
 
 1. Launch the matching NeoForge profile once, then close Minecraft.
-2. Download the NeoForge `.jar` from the [latest release](https://github.com/gwinans/DraconicDominion/releases/latest) or [build from source](#build-from-source).
+2. Use `Draconic-Dominion-26.4.1-NeoForge-1.0.0.jar` from [Releases](https://github.com/gwinans/DraconicDominion/releases) when available, or [build from source](#build-from-source).
 3. Put the JAR in the profile’s `mods/` folder.
 4. Launch the profile and check the **Mods** screen for Draconic Dominion.
 
@@ -76,7 +76,7 @@ python -m pip install -r requirements.txt
 python build.py
 ```
 
-The build compiles Java, generates assets, validates the archive and runs headless tests. Find the mod JAR and source ZIP in `outputs/`. The [source directory](work/dominion) contains the Java code, Blockbench models and Python asset generators.
+The build reads the mod version from [VERSION](VERSION), compiles Java, generates assets, validates the archive and runs headless tests. Find the mod JAR and source ZIP in `outputs/`. The [source directory](work/dominion) contains the Java code, Blockbench models and Python asset generators.
 
 Optional overrides include `JAVA` and `JAVAC` for executable paths and `DD_COMPILE_CP` for a prepared compiler classpath.
 
