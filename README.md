@@ -1,13 +1,66 @@
-# DraconicDominion
-Minecraft mod with dragons and more.
+# Draconic Dominion
 
-**Draconic Dominion 1.33.0** targets Minecraft Java 26.4.1 and NeoForge 26.4.1.7-beta. Fourteen species hunt, defend territory and compete across the Overworld, Nether and End. Hatch a companion, ride a Medium dragon, or use dragon blood to infuse equipment.
+**1.33.0** · Minecraft Java **26.4.1** · NeoForge **26.4.1.7-beta**
 
-## Playing
+Fourteen dragon species hunt, defend territory and compete across three dimensions. Track a wild dragon through its habitat, hatch an egg to raise a flying companion, or infuse your equipment with the abilities of different species.
 
-Use the mod JAR in the profile's `mods` directory. Remove earlier versions from the active mod list. **Start a new world for 1.33.0.** This version changes the registry namespace to `draconic_dominion` without migrating saves.
+> [!WARNING]
+> **Start a new world for 1.33.0.** The registry namespace changed to `draconic_dominion`. This version does not migrate dragons, items or blocks from older saves.
 
-Try these commands in a test world with cheats enabled.
+## Installation
+
+1. Launch the matching NeoForge profile once, then close Minecraft.
+2. [Build the mod](#build-from-source) or use an existing copy of `Draconic-Dominion-26.4.1-NeoForge-1.33.0.jar`.
+3. Put the JAR in the profile’s `mods/` folder. Disable any older Draconic Dominion or Stormveil JARs.
+4. Launch the profile and check the **Mods** screen for Draconic Dominion.
+
+## Where to find dragons
+
+Explore new regions to find dragons. See the [habitat guide](docs/Draconic-Dominion-Habitats.md) and [Gravecrest guide](docs/Gravecrest.md) for exact spawn conditions.
+
+| Dragon | Where to look | What to expect |
+| --- | --- | --- |
+| Stormveil | Open plains and windswept hills | A cone of lightning |
+| Briarwood | Forests and wooded groves | A wave of thorny vines that slows trapped targets |
+| Cindermaw | Hot, dry deserts and badlands | Fire breath that can ignite the ground |
+| Stonehorn | Rocky peaks and gravelly hills | Erupting stone spikes |
+| Galewing | Windswept ridges and meadows | Tornadoes and strong knockback |
+| Rimefang | Snowy plains, ice spikes and frozen peaks | Freezing breath |
+| Tidebreaker | Deep ocean water and rivers | Whirlpools and water-only landings |
+| Venomquill | Jungles and bamboo jungles | A small, poisonous dragon |
+| Bogmaw | Swamps and mangroves | Ambushes near shallow water and corrosive attacks |
+| Dreadwing | Pale gardens and dark forests at night | Fear shrieks and life-draining bites |
+| Glimmerstone | Open meadows, groves and peaks | A rare, peaceful dragon that calms nearby rivals |
+| Gravecrest | Deserts and badlands at night | An Ancient skeletal dragon that can reassemble |
+| Doomscale | Spacious caverns across the Nether | Soul fire, explosive fireballs and tail slams |
+| Nullwyrm | Outer End islands | Gravity pulls, void breath and short teleports |
+
+Explore [elemental factions](docs/Draconic-Dominion-Factions.md), [preferred foods](docs/Draconic-Dominion-Feeding.md) and [rare variants](docs/Draconic-Dominion-Variants.md).
+
+## Hatch and ride a dragon
+
+Wild dragons sized Large or above have a **5% egg drop chance** on death. Bogmaw and Venomquill qualify at Small. Glimmerstone, Gravecrest and tamed dragons never drop eggs.
+
+1. Place the egg with two clear blocks above it. Right-click empty-handed to check the timer.
+2. After **15 in-game days**, the hatchling bonds with whoever placed the egg. It grows one size every 15 days, from Baby to Small to Medium. Bogmaw and Venomquill stay Small and cannot be ridden.
+3. Remove the lead and right-click your Medium dragon empty-handed to mount. Sneak-right-click empty-handed to toggle follow and stay.
+
+Use **WASD** to steer, **Space** to climb and **Shift** to dismount. Look down while moving forward to land.
+
+## Infuse armor and weapons
+
+Craft the **Draconic Infusion Altar** with an amethyst shard at the top center, a diamond between two copper ingots in the middle, and three obsidian along the bottom.
+
+Put one item on the left and five matching vials on the right. **Infuse** consumes the vials and five experience levels in Survival. Use **Extract** with five Prismatic Blood vials to recover the previous blood before replacing it.
+
+- [Armor](docs/Draconic-Infusion-Guide.md) grants a passive bonus per piece. Four matching pieces unlock the full-set ability.
+- [Weapons](docs/Weapon-Infusions.md) work independently and never count toward armor sets. Infuse swords, axes, spears, maces, bows, crossbows and tridents.
+- **Glimmerstone** donates Prismatic Blood when you interact with an amethyst shard or cluster in one hand and a glass bottle in the other. Each dragon can donate once every five in-game days.
+- **Gravecrest** always drops five vials of Necrotic Marrow.
+
+## Try it in Creative
+
+Enable cheats. Summon a Stormveil and try a lightning infusion.
 
 ```mcfunction
 /summon draconic_dominion:storm_dragon ~ ~5 ~15
@@ -15,32 +68,19 @@ Try these commands in a test world with cheats enabled.
 /give @s draconic_dominion:stormveil_blood 5
 ```
 
-## Field guides
+## Build from source
 
-- [Habitats and spawning](docs/Draconic-Dominion-Habitats.md)
-- [Elemental factions](docs/Draconic-Dominion-Factions.md)
-- [Diet and hunting](docs/Draconic-Dominion-Feeding.md)
-- [Genetics and environmental effects](docs/Draconic-Dominion-Variants.md)
-- [Armor and the infusion altar](docs/Draconic-Infusion-Guide.md)
-- [Weapon infusions](docs/Weapon-Infusions.md)
-- [Gravecrest and Necrotic Marrow](docs/Gravecrest.md)
+Install **Python 3.10+** and **JDK 25** with `java` and `javac` on your PATH. Launch the NeoForge profile once to install the game libraries. If your installation differs from `~/curseforge/minecraft/Install`, set `MC_INSTALL` to the folder containing `versions/` and `libraries/`.
 
-The guides record individual feature releases. See the [changelog](CHANGELOG.md) for later changes.
-
-## Building from source
-
-Install Python 3.10 or newer and a full JDK 25 with `java` and `javac` on PATH. Launch the target NeoForge profile once to install the client, loader and libraries. The build reads them locally. Set `MC_INSTALL` to the directory containing `versions` and `libraries` if it differs from `~/curseforge/minecraft/Install`.
-
-From the repository root run
+Run these commands from the repository root.
 
 ```sh
 python -m pip install -r requirements.txt
 python build.py
 ```
 
-The script compiles the Java sources, generates models and textures, checks the archive and runs the headless tests. The JAR and source ZIP appear in `outputs/`. Optional environment variables `JAVA` and `JAVAC` select executables. `DD_COMPILE_CP` overrides the compiler classpath for a prepared development environment.
+The build compiles Java, generates assets, validates the archive and runs headless tests. Find the mod JAR and source ZIP in `outputs/`. The [source directory](work/dominion) contains the Java code, Blockbench models and Python asset generators.
 
-[work/dominion](work/dominion) holds the Java code, Blockbench models and Python asset generators. Stormveil's model and Briarwood's geometry are generated by `build.py` and `forest.py` in that directory. The project does not redistribute the game, its libraries, launcher settings or worlds.
+Optional overrides include `JAVA` and `JAVAC` for executable paths and `DD_COMPILE_CP` for a prepared compiler classpath.
 
-All rights reserved.
-
+[Changelog](CHANGELOG.md) · All rights reserved.
