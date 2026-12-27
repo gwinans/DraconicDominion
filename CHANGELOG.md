@@ -1,23 +1,22 @@
 # Changelog
 
-## 1.33.0
+## Initial release (unreleased)
 
-- Changed the mod ID, registry keys, commands and assets to `draconic_dominion`. Existing worlds require the earlier build. There is no automatic migration.
-- Changed the configuration filename to `draconic_dominion-common.toml`.
+Draconic Dominion brings 14 dragon species to the Overworld, Nether and End.
 
-## 1.32.1
+### Wild dragons
 
-- Renamed the mod to Draconic Dominion. Stormveil remains the lightning species.
+- Each species has distinct habitats, preferred foods, attacks, resistances and weaknesses. Dragons hunt, forage and glide through their territories.
+- Elemental factions shape alliances and rivalries. Dragons can intimidate opponents, defend territory or retreat. Glimmerstone’s Prismatic Harmony calms nearby rivals.
+- Wild dragons range from Baby to Ancient, with rare genetic variants and species-specific size limits. Gravecrest always appears as an Ancient.
 
-## 1.32.0
+### Companions
 
-- Added 14 weapon infusions to the Draconic Infusion Altar. Weapons operate independently of armor sets.
+- Eligible wild adults can drop eggs. After 15 in-game days, a hatchling bonds with the player who placed the egg.
+- Companions grow every 15 in-game days. Owners can command them to follow or stay and ride them at Medium size. Venomquill and Bogmaw stay Small.
 
-## 1.31.0
+### Blood infusions
 
-- Added Ancient Gravecrest and Necrotic Marrow.
-
-## 1.30.0
-
-- Added dragon blood vials, the infusion altar, armor passives and full-set abilities.
-
+- Collect 14 types of dragon blood, including Prismatic Blood donated by Glimmerstone and Necrotic Marrow from Gravecrest.
+- Infuse armor or weapons at the Draconic Infusion Altar for five matching vials and five experience levels per item in Survival.
+- Armor grants passive bonuses and a matching four-piece ability. Weapon effects work independently and never count toward armor sets.

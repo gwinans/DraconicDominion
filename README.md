@@ -65,14 +65,6 @@ Enable cheats. Summon a Stormveil and try a lightning infusion.
 /give @s draconic_dominion:stormveil_blood 5
 ```
 
-## Automated builds
-
-Every pull request merged into `main` triggers [Build Draconic Dominion](https://github.com/gwinans/DraconicDominion/actions/workflows/build.yml). After the tests pass, the workflow publishes the tested JAR under [Releases](https://github.com/gwinans/DraconicDominion/releases) and verifies its checksum. Tags include the mod version and workflow run number, for example `v1.33.0-build.3`. Reruns reuse the same tag. Direct pushes and unmerged PRs do not publish releases.
-
-The Actions run also retains a zipped copy of the JAR for 30 days.
-
-CI runs on Ubuntu 24.04, checks downloads against [the dependency lockfile](ci/libraries.lock) and runs the same `python build.py` verification as a local build. To refresh the lockfile after a game or loader upgrade, update the version constants, point `MC_INSTALL` at a working installation and run `python ci/dependencies.py --lock`.
-
 ## Build from source
 
 Install **Python 3.10+** and **JDK 25** with `java` and `javac` on your PATH. Launch the NeoForge profile once to install the game libraries. If your installation differs from `~/curseforge/minecraft/Install`, set `MC_INSTALL` to the folder containing `versions/` and `libraries/`.
