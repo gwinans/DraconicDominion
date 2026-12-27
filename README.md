@@ -10,7 +10,7 @@ Fourteen dragon species hunt, defend territory and compete across three dimensio
 ## Installation
 
 1. Launch the matching NeoForge profile once, then close Minecraft.
-2. [Build the mod](#build-from-source) or use an existing copy of `Draconic-Dominion-26.4.1-NeoForge-1.33.0.jar`.
+2. [Download a build](#automated-builds) or [build from source](#build-from-source) to get `Draconic-Dominion-26.4.1-NeoForge-1.33.0.jar`.
 3. Put the JAR in the profile’s `mods/` folder. Disable any older Draconic Dominion or Stormveil JARs.
 4. Launch the profile and check the **Mods** screen for Draconic Dominion.
 
@@ -67,6 +67,12 @@ Enable cheats. Summon a Stormveil and try a lightning infusion.
 /give @s draconic_dominion:draconic_infusion_altar
 /give @s draconic_dominion:stormveil_blood 5
 ```
+
+## Automated builds
+
+Merging a pull request into `main` builds the merge commit on GitHub Actions. Open **Actions → Build Draconic Dominion**, select the run and download `Draconic-Dominion-PR-<number>` under **Artifacts**. Extract the JAR from the ZIP. Artifacts are available for 30 days. Closing a PR without merging or pushing directly to `main` skips the build.
+
+CI checks downloads against [the dependency lockfile](ci/libraries.lock) and runs the same `python build.py` verification as a local build. To refresh the lockfile after a game or loader upgrade, update the version constants, point `MC_INSTALL` at a working Windows installation and run `python ci/dependencies.py --lock`.
 
 ## Build from source
 

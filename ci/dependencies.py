@@ -1,0 +1,94 @@
+"""Prepare the local library layout expected by build.py on Windows x64."""
+import hashlib
+import json
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from urllib.request import urlopen
+
+LOCK = Path(__file__).with_name("libraries.lock")
+MC = "26.4.1"
+NEO = "26.4.1.7-beta"
+CLIENT = f"versions/{MC}/{MC}.jar"
+UNIVERSAL = f"libraries/net/neoforged/neoforge/{NEO}/neoforge-{NEO}-universal.jar"
+MAVEN = "https://maven.neoforged.net/releases/"
+MIRROR = "https://neoforged.forgecdn.net/releases/"
+VERSIONS = (f"neoforge-{NEO}", MC)
+
+
+def manifest(version):
+    return Path("versions", version, version + ".json")
+
+
+def make_lock(root):
+    """Record only artifacts from an installed, working client. Keep classpath order."""
+    def entry(group, path, url, sha1=None):
+        data = (root / path).read_bytes()
+        if sha1 and hashlib.sha1(data).hexdigest() != sha1:
+            raise ValueError(f"Launcher checksum mismatch for {path}")
+        return f"{hashlib.sha256(data).hexdigest()} {group} {path} {url}"
+
+    lines = [entry("mod", UNIVERSAL, MAVEN + UNIVERSAL.removeprefix("libraries/"))]
+    for version in VERSIONS:
+        meta = json.loads((root / manifest(version)).read_bytes())
+        if version == MC:
+            client = meta["downloads"]["client"]
+            lines.append(entry("game", CLIENT, client["url"], client["sha1"]))
+        for library in meta["libraries"]:
+            artifact = library["downloads"]["artifact"]
+            path = "libraries/" + artifact["path"]
+            if library.get("rules") and not (root / path).exists():
+                continue
+            lines.append(entry(version, path, artifact["url"], artifact["sha1"]))
+    LOCK.write_text("\n".join(lines) + "\n", encoding="utf8")
+
+
+def fetch(root, row):
+    digest, group, path, url = row
+    dest = (root / path).resolve()
+    if not dest.is_relative_to(root) or dest.suffix != ".jar":
+        raise ValueError(path)
+    if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest() == digest:
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    alternate = url.replace(MIRROR, MAVEN) if url.startswith(MIRROR) else url.replace(MAVEN, MIRROR)
+    for attempt, source in enumerate([url, alternate] * 2):
+        try:
+            with urlopen(source, timeout=60) as response:
+                data = response.read()
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError(f"Checksum mismatch for {path}")
+            dest.write_bytes(data)
+            return
+        except (OSError, ValueError):
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def prepare(root):
+    rows = [line.split() for line in LOCK.read_text(encoding="utf8").splitlines()]
+    unique = {row[2]: row for row in rows}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(lambda row: fetch(root, row), unique.values()))
+    for version in VERSIONS:
+        libraries = [{"downloads": {"artifact": {"path": path.removeprefix("libraries/")}}}
+                     for _, group, path, _ in rows if group == version]
+        target = root / manifest(version)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps({"libraries": libraries}), encoding="utf8")
+    print(f"Verified {len(unique)} dependencies")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--lock"]:
+        make_lock(Path(os.environ["MC_INSTALL"]))
+    elif not sys.argv[1:]:
+        destination = Path(os.environ["MC_INSTALL"]).resolve()
+        if destination != (Path(__file__).resolve().parents[1] / ".build/minecraft").resolve():
+            raise SystemExit("Use .build/minecraft for CI to protect existing installations")
+        prepare(destination)
+    else:
+        raise SystemExit("Usage: python ci/dependencies.py [--lock]")
