@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     if: github.event.pull_request.merged == true
-    runs-on: windows-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       MC_INSTALL: ${{ github.workspace }}/.build/minecraft
