@@ -4,14 +4,11 @@
 
 Fourteen dragon species hunt, defend territory and compete across three dimensions. Track a wild dragon through its habitat, hatch an egg to raise a flying companion, or infuse your equipment with the abilities of different species.
 
-> [!WARNING]
-> **Start a new world for 1.33.0.** The registry namespace changed to `draconic_dominion`. This version does not migrate dragons, items or blocks from older saves.
-
 ## Installation
 
 1. Launch the matching NeoForge profile once, then close Minecraft.
 2. Download the NeoForge `.jar` from the [latest release](https://github.com/gwinans/DraconicDominion/releases/latest) or [build from source](#build-from-source).
-3. Put the JAR in the profile’s `mods/` folder. Disable any older Draconic Dominion or Stormveil JARs.
+3. Put the JAR in the profile’s `mods/` folder.
 4. Launch the profile and check the **Mods** screen for Draconic Dominion.
 
 ## Where to find dragons
